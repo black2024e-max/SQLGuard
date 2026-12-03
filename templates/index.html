@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SQLGuard | Local DVWA Security Lab</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="shell">
+  <aside class="sidebar">
+    <div class="brand"><span class="brand-icon">⌁</span><div><b>SQLGuard</b><small>CYBERSECURITY LAB</small></div></div>
+    <div class="nav-label">WORKSPACE</div>
+    <a class="nav active" href="#dashboard">▦ <span>Dashboard</span></a>
+    <a class="nav" href="#scanner">⌕ <span>SQLi Scanner</span></a>
+    <a class="nav" href="#history">◷ <span>Scan History</span></a>
+    <div class="sidebar-note"><span class="dot"></span> LOCAL LAB MODE<br><small>Only 127.0.0.1:8080 is supported</small></div>
+    <div class="side-bottom">SQLGuard v1.0<br><small>Authorized testing only</small></div>
+  </aside>
+  <main class="main" id="dashboard">
+    <header class="topbar">
+      <div><span class="eyebrow">SECURITY WORKSPACE</span><h1>Testing dashboard</h1></div>
+      <div class="top-right"><span class="pill"><i></i> Local environment</span><span class="avatar">SG</span></div>
+    </header>
+    <section class="welcome">
+      <div><div class="eyebrow light">DVWA · SQL INJECTION PRACTICAL</div><h2>Test safely. Learn deeply.</h2><p>Run guided SQLMap checks against your own local DVWA container.</p></div>
+      <div class="shield">⬡</div>
+    </section>
+    <section class="stats">
+      <article class="stat"><div class="stat-head">SQLMAP</div><strong id="sqlmap-status">Checking…</strong><small>Command-line scanner</small></article>
+      <article class="stat"><div class="stat-head">DOCKER</div><strong id="docker-status">Checking…</strong><small>Container engine</small></article>
+      <article class="stat"><div class="stat-head">DVWA CONTAINER</div><strong id="dvwa-status">Checking…</strong><small>Expected container name: dvwa</small></article>
+      <article class="stat"><div class="stat-head">TARGET</div><strong class="target-stat">127.0.0.1:8080</strong><small>Fixed local target</small></article>
+    </section>
+    <section class="grid-main">
+      <article class="panel scanner" id="scanner">
+        <div class="panel-title"><div><span class="eyebrow">AUTOMATED TESTING</span><h3>SQL Injection scanner</h3></div><span class="tag">DVWA ONLY</span></div>
+        <div class="scope"><b>Target URL</b><code>{{ target }}/vulnerabilities/sqli/?id=1&amp;Submit=Submit</code><small>Target address is fixed by the application and cannot be changed here.</small></div>
+        <label for="session">DVWA PHPSESSID cookie value</label>
+        <input id="session" type="password" placeholder="Paste the PHPSESSID value from your browser" autocomplete="off">
+        <p class="hint">In Firefox: F12 → Storage → Cookies → http://127.0.0.1:8080. Copy only the PHPSESSID value. Keep it private.</p>
+        <div class="actions">
+          <button class="primary" data-action="detect">① Detect SQLi + list databases</button>
+          <button data-action="tables">② List DVWA tables</button>
+          <button data-action="columns">③ Inspect users columns</button>
+        </div>
+        <div class="warning"><b>Safety boundary</b><br>Commands are allow-listed, run without a shell, and limited to the local DVWA endpoint. This interface does not provide arbitrary URLs, OS takeover, file access, password dumping, or credential cracking.</div>
+        <div id="progress" class="progress hidden"><span class="spinner"></span> Running SQLMap. Please wait…</div>
+      </article>
+      <article class="panel info-panel">
+        <div class="panel-title"><div><span class="eyebrow">QUICK START</span><h3>Prepare your lab</h3></div></div>
+        <ol class="steps">
+          <li><b>Start DVWA</b><code>sudo docker run -d --name dvwa -p 8080:80 vulnerables/web-dvwa</code></li>
+          <li><b>Configure DVWA</b><span>Open <a href="http://127.0.0.1:8080" target="_blank" rel="noreferrer">127.0.0.1:8080</a>, log in, reset the database, set security to Low.</span></li>
+          <li><b>Open SQL Injection</b><span>Choose the SQL Injection module and copy the PHPSESSID cookie.</span></li>
+          <li><b>Run checks here</b><span>Paste the cookie and choose a guided test on the left.</span></li>
+        </ol>
+        <div class="help"><b>Need the tools?</b><code>sudo apt update &amp;&amp; sudo apt install docker.io sqlmap -y</code><code>sudo systemctl enable --now docker</code></div>
+      </article>
+    </section>
+    <section class="panel output-panel">
+      <div class="panel-title"><div><span class="eyebrow">LIVE OUTPUT</span><h3 id="output-title">SQLMap results</h3></div><button class="small" id="copy-output">Copy output</button></div>
+      <div id="result-meta" class="result-meta">No test has been run yet.</div>
+      <pre id="output">Your SQLMap output will appear here. Start with “Detect SQLi + list databases”.</pre>
+    </section>
+    <section class="panel history-panel" id="history">
+      <div class="panel-title"><div><span class="eyebrow">ACTIVITY</span><h3>Recent scan history</h3></div><button class="small" id="refresh-history">Refresh</button></div>
+      <div id="history-list" class="history-list"><div class="empty">No scans recorded in this session.</div></div>
+    </section>
+    <footer>SQLGuard is a local educational wrapper around SQLMap. Use only on systems you own or are explicitly authorized to test.</footer>
+  </main>
+</div>
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
